@@ -10,6 +10,7 @@ const configKeys = {
     ADDITIONAL_URLS: "arduino.additionalUrls",
     LOG_LEVEL: "arduino.logLevel",
     CLEAR_OUTPUT_ON_START: "arduino.clearOutputOnBuild",
+    ANALYZING_SKETCH_FOCUS_OUTPUT: "arduino.analyzingSketchFocusOutput",
     ADDITIONAL_LIBRARY_FOLDERS: "arduino.additionalLibraryFolders",
     AUTO_UPDATE_INDEX_FILES: "arduino.autoUpdateIndexFiles",
     ALLOW_PDE_FILETYPE: "arduino.allowPDEFiletype",
@@ -32,6 +33,7 @@ export interface IVscodeSettings {
     additionalUrls: string[];
     logLevel: string;
     clearOutputOnBuild: boolean;
+    analyzingSketchFocusOutput: boolean;
     additionalLibraryFolders: string[];
     allowPDEFiletype: boolean;
     enableUSBDetection: boolean;
@@ -101,6 +103,10 @@ export class VscodeSettings implements IVscodeSettings {
 
     public get clearOutputOnBuild(): boolean {
         return this.getConfigValue<boolean>(configKeys.CLEAR_OUTPUT_ON_START);
+    }
+
+    public get analyzingSketchFocusOutput(): boolean {
+        return this.getConfigValue<boolean>(configKeys.ANALYZING_SKETCH_FOCUS_OUTPUT);
     }
 
     public get additionalLibraryFolders(): string[] {
