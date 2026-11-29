@@ -11,10 +11,12 @@ const configKeys = {
     LOG_LEVEL: "arduino.logLevel",
     CLEAR_OUTPUT_ON_START: "arduino.clearOutputOnBuild",
     ANALYZING_SKETCH_FOCUS_OUTPUT: "arduino.analyzingSketchFocusOutput",
+    ADDITIONAL_LIBRARY_FOLDERS: "arduino.additionalLibraryFolders",
     AUTO_UPDATE_INDEX_FILES: "arduino.autoUpdateIndexFiles",
     ALLOW_PDE_FILETYPE: "arduino.allowPDEFiletype",
     ENABLE_USB_DETECTION: "arduino.enableUSBDetection",
     DISABLE_TESTING_OPEN: "arduino.disableTestingOpen",
+    DEFAULT_SERIAL_MONITOR_BAUD_RATE: "arduino.defaultSerialMonitorBaudRate",
     IGNORE_BOARDS: "arduino.ignoreBoards",
     SKIP_HEADER_PROVIDER: "arduino.skipHeaderProvider",
     USE_ARDUINO_CLI: "arduino.useArduinoCli",
@@ -22,6 +24,7 @@ const configKeys = {
     DISABLE_INTELLISENSE_AUTO_GEN: "arduino.disableIntelliSenseAutoGen",
     ANALYZE_ON_OPEN: "arduino.analyzeOnOpen",
     ANALYZE_ON_SETTING_CHANGE: "arduino.analyzeOnSettingChange",
+    FOLLOW_ACTIVE_EDITOR_SKETCH: "arduino.followActiveEditorSketch",
 };
 
 export interface IVscodeSettings {
@@ -31,9 +34,11 @@ export interface IVscodeSettings {
     logLevel: string;
     clearOutputOnBuild: boolean;
     analyzingSketchFocusOutput: boolean;
+    additionalLibraryFolders: string[];
     allowPDEFiletype: boolean;
     enableUSBDetection: boolean;
     disableTestingOpen: boolean;
+    defaultSerialMonitorBaudRate: number | undefined;
     ignoreBoards: string[];
     skipHeaderProvider: boolean;
     useArduinoCli: boolean;
@@ -41,6 +46,7 @@ export interface IVscodeSettings {
     disableIntelliSenseAutoGen: boolean;
     analyzeOnOpen: boolean;
     analyzeOnSettingChange: boolean;
+    followActiveEditorSketch: boolean;
     updateAdditionalUrls(urls: string[]): void;
     setUseArduinoCli(value: boolean): Promise<void>;
     setArduinoPath(value: string): Promise<void>;
@@ -101,6 +107,8 @@ export class VscodeSettings implements IVscodeSettings {
 
     public get analyzingSketchFocusOutput(): boolean {
         return this.getConfigValue<boolean>(configKeys.ANALYZING_SKETCH_FOCUS_OUTPUT);
+    public get additionalLibraryFolders(): string[] {
+        return this.getConfigValue<string[]>(configKeys.ADDITIONAL_LIBRARY_FOLDERS) || [];
     }
 
     public get allowPDEFiletype(): boolean {
@@ -113,6 +121,12 @@ export class VscodeSettings implements IVscodeSettings {
 
     public get disableTestingOpen(): boolean {
         return this.getConfigValue<boolean>(configKeys.DISABLE_TESTING_OPEN);
+    }
+
+    /** The configured serial monitor baud rate, or undefined when unset (null) or not a positive integer. */
+    public get defaultSerialMonitorBaudRate(): number | undefined {
+        const value = this.getConfigValue<number | null>(configKeys.DEFAULT_SERIAL_MONITOR_BAUD_RATE);
+        return Number.isInteger(value) && value > 0 ? value : undefined;
     }
 
     public get ignoreBoards(): string[] {
@@ -153,6 +167,10 @@ export class VscodeSettings implements IVscodeSettings {
 
     public get analyzeOnSettingChange(): boolean {
         return this.getConfigValue<boolean>(configKeys.ANALYZE_ON_SETTING_CHANGE);
+    }
+
+    public get followActiveEditorSketch(): boolean {
+        return this.getConfigValue<boolean>(configKeys.FOLLOW_ACTIVE_EDITOR_SKETCH);
     }
 
     public async updateAdditionalUrls(value) {
