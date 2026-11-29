@@ -107,6 +107,7 @@ export class VscodeSettings implements IVscodeSettings {
 
     public get analyzingSketchFocusOutput(): boolean {
         return this.getConfigValue<boolean>(configKeys.ANALYZING_SKETCH_FOCUS_OUTPUT);
+    }
     public get additionalLibraryFolders(): string[] {
         return this.getConfigValue<string[]>(configKeys.ADDITIONAL_LIBRARY_FOLDERS) || [];
     }
