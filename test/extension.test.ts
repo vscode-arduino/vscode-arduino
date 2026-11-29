@@ -56,6 +56,7 @@ suite("Arduino: Extension Tests", () => {
                     "arduino.selectSketch",
                     "arduino.cliUpload",
                     "arduino.cliUploadUsingProgrammer",
+                    "arduino.showOutput",
                 ];
 
                 const foundArduinoCommands = commands.filter((value) => {
