@@ -2,7 +2,7 @@
   "name": "vscode-arduino-community",
   "displayName": "Arduino Community Edition",
   "description": "Arduino for Visual Studio Code",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "publisher": "vscode-arduino",
   "preview": true,
   "engines": {
@@ -247,6 +247,14 @@
           "default": false,
           "description": "Clear the output logs before uploading or verifying."
         },
+        "arduino.additionalLibraryFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Folders of libraries to compile against besides the sketchbook's `libraries` folder; as in that folder, each subfolder of one is a library. Relative paths are resolved against the workspace folder. Passed to `arduino-cli compile` as `--libraries` on every verify, upload and IntelliSense analysis (Arduino CLI only)."
+        },
         "arduino.openPDEFiletype": {
           "type": "boolean",
           "default": false,
@@ -260,6 +268,15 @@
         "arduino.disableTestingOpen": {
           "type": "boolean",
           "default": false
+        },
+        "arduino.defaultSerialMonitorBaudRate": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": 115200,
+          "minimum": 1,
+          "markdownDescription": "The baud rate the serial monitor opens with. **Arduino: Open Serial Monitor** uses it instead of asking for a baud rate; set it to `null` to be asked every time."
         },
         "arduino.ignoreBoards": {
           "type": "array",
@@ -283,6 +300,11 @@
           "type": "boolean",
           "default": true,
           "markdownDescription": "When true, automatically run analysis when board, configuration, sketch, or build preferences settings are changed."
+        },
+        "arduino.followActiveEditorSketch": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "When true, the sketch of the file in the active editor becomes the current sketch (`sketch` in `.vscode/arduino.json`). A file belongs to the nearest folder above it that contains a `<folder name>.ino`. Useful for a workspace folder with many sketches, such as a sketchbook."
         }
       }
     },
@@ -337,7 +359,7 @@
     "ms-vscode.vscode-serial-monitor"
   ],
   "devDependencies": {
-    "@babel/core": "^7.15.5",
+    "@babel/core": "^7.29.13",
     "@babel/preset-env": "^7.15.6",
     "@types/express": "^4.17.13",
     "@types/glob": "^7.1.4",
@@ -349,7 +371,7 @@
     "@types/winreg": "^1.2.30",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
-    "@vscode/vsce": "^2.16.0",
+    "@vscode/vsce": "^4.1.1",
     "acorn": "^7.4.0",
     "ajv": "^6.12.3",
     "babel-loader": "^8.2.2",
@@ -381,10 +403,10 @@
   "dependencies": {
     "@microsoft/vscode-serial-monitor-api": "^0.1.5",
     "@vscode/extension-telemetry": "~0.6.2",
-    "body-parser": "^1.16.1",
+    "body-parser": "^1.20.9",
     "cocopa": "github:tylerjwatson/cocopa#semver:^0.0.15",
     "eventemitter2": "^4.1.0",
-    "express": "^4.19.2",
+    "express": "^4.22.3",
     "extract-zip": "^2.0.1",
     "glob": "^7.1.1",
     "iconv-lite": "^0.4.18",
