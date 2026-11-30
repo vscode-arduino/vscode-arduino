@@ -67,6 +67,12 @@ export class ArduinoContentProvider implements vscode.TextDocumentContentProvide
             type = "examples";
         }
 
+        // Resolve only the server root: remote hosts (e.g. Codespaces) may rewrite the
+        // path or add a query string, so append the page path to the resolved URI.
+        const baseUri = await vscode.env.asExternalUri(this._webserver.getEndpointUri(""));
+        const basePath = baseUri.path.endsWith("/") ? baseUri.path : `${baseUri.path}/`;
+        const endpointUrl = baseUri.with({ path: `${basePath}${type}` }).toString();
+
         const timeNow = new Date().getTime();
         return `
         <html>
@@ -79,7 +85,8 @@ export class ArduinoContentProvider implements vscode.TextDocumentContentProvide
                     var backgroundcolor = styles.getPropertyValue('--background-color') || '#1e1e1e';
                     var color = styles.getPropertyValue('--color') || '#d4d4d4';
                     var theme = document.body.className || 'vscode-dark';
-                    var url = "${(await vscode.env.asExternalUri(this._webserver.getEndpointUri(type))).toString()}?" +
+                    var url = "${endpointUrl}";
+                    url += (url.indexOf("?") === -1 ? "?" : "&") +
                             "theme=" + encodeURIComponent(theme.trim()) +
                             "&backgroundcolor=" + encodeURIComponent(backgroundcolor.trim()) +
                             "&color=" + encodeURIComponent(color.trim());
