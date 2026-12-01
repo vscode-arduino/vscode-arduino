@@ -366,7 +366,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.13",
     "@babel/preset-env": "^7.15.6",
-    "@types/express": "^4.17.13",
+    "@types/express": "^5.0.6",
     "@types/glob": "^7.1.4",
     "@types/mocha": "^5.2.7",
     "@types/node": "^16.9.6",
@@ -411,7 +411,7 @@
     "body-parser": "^1.20.9",
     "cocopa": "github:tylerjwatson/cocopa#semver:^0.0.15",
     "eventemitter2": "^4.1.0",
-    "express": "^4.22.3",
+    "express": "^5.3.0",
     "extract-zip": "^2.0.1",
     "glob": "^7.1.1",
     "iconv-lite": "^0.4.18",
