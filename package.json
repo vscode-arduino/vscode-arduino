@@ -372,7 +372,7 @@
     "@types/node": "^16.9.6",
     "@types/strftime": "^0.9.2",
     "@types/uuid": "^8.3.1",
-    "@types/vscode": "^1.43.0",
+    "@types/vscode": "^1.146.0",
     "@types/winreg": "^1.2.30",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
