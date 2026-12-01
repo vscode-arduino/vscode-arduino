@@ -386,7 +386,7 @@
     "eslint-config-standard": "^17.1.0",
     "eslint-plugin-import": "^2.24.2",
     "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^6.0.0",
+    "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-react": "^7.25.1",
     "eslint-plugin-require-path-exists": "^1.1.9",
     "fancy-log": "^2.0.0",
