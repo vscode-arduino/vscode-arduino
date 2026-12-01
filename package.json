@@ -374,7 +374,7 @@
     "@types/uuid": "^8.3.1",
     "@types/vscode": "^1.43.0",
     "@types/winreg": "^1.2.30",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^5.62.0",
     "@vscode/vsce": "^4.1.1",
     "acorn": "^7.4.0",
