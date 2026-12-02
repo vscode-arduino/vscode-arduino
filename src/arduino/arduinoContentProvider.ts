@@ -2,7 +2,7 @@
 // Licensed under the MIT license.
 
 import * as path from "path";
-import * as Uuid from "uuid/v4";
+import { v4 as uuidv4 } from "uuid";
 import * as vscode from "vscode";
 import ArduinoActivator from "../arduinoActivator";
 import ArduinoContext from "../arduinoContext";
@@ -329,7 +329,7 @@ export class ArduinoContentProvider implements vscode.TextDocumentContentProvide
 
     private addHandlerWithLogger(handlerName: string, url: string, handler: (req, res) => void, post: boolean = false): void {
         const wrappedHandler = async (req, res) => {
-            const guid = Uuid().replace(/-/g, "");
+            const guid = uuidv4().replace(/-/g, "");
             let properties = {};
             if (post) {
                 properties = { ...req.body };

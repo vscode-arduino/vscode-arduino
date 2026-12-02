@@ -277,7 +277,7 @@ export class AnalysisManager {
     /** Timeout for the timeouts/delays in milliseconds. */
     private _waitPeriodMs: number;
     /** The internal timer used to implement the above timeouts and delays. */
-    private _timer: NodeJS.Timer;
+    private _timer: NodeJS.Timeout | undefined;
 
     /**
      * Constructor.

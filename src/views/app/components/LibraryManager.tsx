@@ -2,7 +2,7 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Button, Checkbox, DropdownButton, MenuItem } from "react-bootstrap";
+import { Button, Form, DropdownButton, Dropdown } from "react-bootstrap";
 import * as ReactList from "react-list";
 import { connect } from "react-redux";
 import SearchInput, { createFilter } from "react-search-input";
@@ -10,7 +10,7 @@ import { versionCompare } from "../../../common/sharedUtilities/utils";
 import * as actions from "../actions";
 import LibraryItemView from "./LibraryItemView";
 
-interface ILibraryManagerProps extends React.Props<any> {
+interface ILibraryManagerProps extends React.ComponentProps<any> {
     libraries: any;
     types: any[];
     categories: any[];
@@ -23,7 +23,7 @@ interface ILibraryManagerProps extends React.Props<any> {
     uninstallLibrary: (libraryName, libraryPath, callback) => void;
 }
 
-interface ILibraryManagerState extends React.Props<any> {
+interface ILibraryManagerState extends React.ComponentProps<any> {
     searchTerm: string;
     type: string;
     topic: string;
@@ -158,7 +158,7 @@ class LibraryManager extends React.Component<ILibraryManagerProps, ILibraryManag
                     <span className="dropdown-label">Type</span>
                     <DropdownButton id="typeselector" title={this.state.type} onSelect={this.typeUpdate}>
                         { this.props.types.map((c, index) => {
-                            return (<MenuItem key={index} eventKey={c} active={c === this.state.type}>{c}</MenuItem>);
+                            return (<Dropdown.Item key={index} eventKey={c} active={c === this.state.type}>{c}</Dropdown.Item>);
                         })}
                     </DropdownButton>
                 </div>
@@ -166,13 +166,13 @@ class LibraryManager extends React.Component<ILibraryManagerProps, ILibraryManag
                     <span className="dropdown-label">Topic</span>
                     <DropdownButton id="topicselector" title={this.state.topic} onSelect={this.topicUpdate}>
                         { this.props.categories.map((c, index) => {
-                            return (<MenuItem key={index} eventKey={c} active={c === this.state.topic}>{c}</MenuItem>);
+                            return (<Dropdown.Item key={index} eventKey={c} active={c === this.state.topic}>{c}</Dropdown.Item>);
                         })}
                     </DropdownButton>
                 </div>
                 <SearchInput className="search-input" placeholder="Filter your search..." onChange={this.searchUpdate} />
-                <Checkbox className="supported-checkbox" onChange={this.handleCheck}>Only show libraries supported by current board</Checkbox>
-                <Button className="operation-btn" bsStyle="link" onClick={() => this.props.loadLibraries(true)}>
+                <Form.Check type="checkbox" className="supported-checkbox" onChange={this.handleCheck}>Only show libraries supported by current board</Form.Check>
+                <Button className="operation-btn" variant="link" onClick={() => this.props.loadLibraries(true)}>
                         Refresh Library Index
                 </Button>
             </div>

@@ -41,14 +41,25 @@ gulp.task("html-webpack", (done) => {
     config.context = `${__dirname}/src/views`;
     config.mode = argv.mode ? argv.mode : "production";
     return webpack(config, (err, stats) => {
-        const statsJson = stats.toJson();
-        if (err || (statsJson.errors && statsJson.errors.length)) {
-            statsJson.errors.forEach(webpackError => {
-                log.error(`Error (webpack): ${webpackError}`);
-            });
-
-            throw new PluginError("webpack", JSON.stringify(err || statsJson.errors));
+        if (err) {
+            if (typeof err === 'object') {
+                err.forEach(webpackError => {
+                    log.error(`Error (webpack): ${webpackError}`);
+                });
+                throw new PluginError("webpack", JSON.stringify(err));
+            } else {
+                throw new PluginError("webpack", err);
+            }
         }
+        const statsJson = stats.toJson();
+        if (statsJson.errors && statsJson.errors.length) {
+            statsJson.errors.forEach(webpackError => {
+                log.error(`Error (webpack): at ${webpackError.moduleName}\n${webpackError.message}`);
+            });
+            
+            throw new PluginError("webpack", JSON.stringify(statsJson.errors));
+        }
+
         log("[webpack]", stats.toString());
         done();
     });
