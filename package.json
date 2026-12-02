@@ -397,7 +397,7 @@
     "gulp-typescript": "^5.0.1",
     "minimist": "^1.2.6",
     "mocha": "^6.2.3",
-    "node-gyp": "^12.4.0",
+    "node-gyp": "^13.1.0",
     "plugin-error": "^2.0.1",
     "tslint": "^5.20.1",
     "typemoq": "^1.6.0",
