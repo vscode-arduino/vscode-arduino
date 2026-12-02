@@ -377,7 +377,7 @@
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "@vscode/vsce": "^4.1.1",
-    "acorn": "^7.4.0",
+    "acorn": "^8.19.0",
     "ajv": "^6.12.3",
     "babel-loader": "^8.2.2",
     "del": "^2.2.2",
