@@ -380,7 +380,7 @@
     "acorn": "^7.4.0",
     "ajv": "^6.12.3",
     "babel-loader": "^8.2.2",
-    "del": "^2.2.2",
+    "del": "^9.0.1",
     "download": "^8.0.0",
     "eslint": "8.0.1",
     "eslint-config-standard": "^17.1.0",
