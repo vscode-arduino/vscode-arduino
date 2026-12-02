@@ -171,7 +171,9 @@ class LibraryManager extends React.Component<ILibraryManagerProps, ILibraryManag
                     </DropdownButton>
                 </div>
                 <SearchInput className="search-input" placeholder="Filter your search..." onChange={this.searchUpdate} />
-                <Form.Check type="checkbox" className="supported-checkbox" onChange={this.handleCheck}>Only show libraries supported by current board</Form.Check>
+                <Form.Check type="checkbox" className="supported-checkbox" onChange={this.handleCheck}>
+                    Only show libraries supported by current board
+                </Form.Check>
                 <Button className="operation-btn" variant="link" onClick={() => this.props.loadLibraries(true)}>
                         Refresh Library Index
                 </Button>
