@@ -29,10 +29,26 @@ module.exports = {
             use:[MiniCssExtractPlugin.loader,'css-loader', 'sass-loader'],
         }, {
             test: /\.(eot|ttf|woff|woff2)$/,
-            loader: "file-loader?name=/fonts/[name].[ext]"
+            use: [
+                {
+                    loader: 'file-loader',
+                    options: {
+                        name: '/fonts/[name].[ext]'
+                    }
+                }
+            ]
+            // loader: "file-loader?name=/fonts/[name].[ext]"
         }, {
             test: /\.svg$/,
-            loader: "svg-url-loader?name=/fonts/[name].[ext]"
+            use: [
+                {
+                    loader: 'svg-url-loader',
+                    options: {
+                        name: 'svg-url-loader?name=/fonts/[name].[ext]'
+                    }
+                }
+            ]
+            // loader: "svg-url-loader?name=/fonts/[name].[ext]"
         }]
     },
     plugins: [

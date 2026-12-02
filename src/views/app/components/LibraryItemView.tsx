@@ -2,12 +2,12 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Button, DropdownButton, MenuItem } from "react-bootstrap";
+import { Button, DropdownButton, Dropdown } from "react-bootstrap";
 import { versionCompare } from "../../../common/sharedUtilities/utils";
 import * as API from "../actions/api";
 import * as util from "../utils/util";
 
-interface ILibraryProps extends React.Props<any> {
+interface ILibraryProps extends React.ComponentProps<any> {
     library: any;
     installLibrary: (libraryName, version, callback) => void;
     uninstallLibrary: (libraryName, libraryPath, callback) => void;
@@ -150,12 +150,12 @@ export default class LibraryItemView extends React.Component<ILibraryProps, ILib
                 lib.versions && lib.versions.length > 1 && (
                     <div className="left-side">
                         <DropdownButton id="versionselector" title={this.state.version || "Select version"}
-                            placeholder="Select version" onSelect={this.versionUpdate}>
+                            onSelect={this.versionUpdate}>
                             { lib.versions.map((v, index) => {
                                 if (v === lib.version) {
                                     return "";
                                 }
-                                return (<MenuItem key={index} eventKey={v} active={v === this.state.version}>{v}</MenuItem>);
+                                return (<Dropdown.Item key={index} eventKey={v} active={v === this.state.version}>{v}</Dropdown.Item>);
                             })}
                         </DropdownButton>
                         <Button className="operation-btn" disabled={!this.state.version}

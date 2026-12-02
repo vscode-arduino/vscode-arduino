@@ -1,13 +1,12 @@
 {
     "compilerOptions": {
         "module": "commonjs",
-        "moduleResolution": "node",
         "jsx": "react",
         "target": "es6",
+        "rootDirs": [".", "../common/sharedUtilities"],
         "outDir": "out",
         "alwaysStrict": true,
         "sourceMap": true,
-        "rootDirs": [".", "../common/sharedUtilities"]
     },
     "exclude": [
         "node_modules"

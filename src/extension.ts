@@ -5,7 +5,7 @@ const impor = require("impor")(__dirname);
 
 import * as fs from "fs";
 import * as path from "path";
-const uuidModule = impor("uuid/v4") as typeof import ("uuid/v4");
+import { v4 as uuidv4 } from "uuid";
 import * as vscode from "vscode";
 import * as constants from "./common/constants";
 const arduinoContentProviderModule =
@@ -32,7 +32,7 @@ const usbDetectorModule = impor("./serialmonitor/usbDetector") as typeof import 
 export async function activate(context: vscode.ExtensionContext) {
     Logger.configure(context);
     arduinoActivatorModule.default.context = context;
-    const activeGuid = uuidModule().replace(/-/g, "");
+    const activeGuid = uuidv4().replace(/-/g, "");
     Logger.traceUserData("start-activate-extension", { correlationId: activeGuid });
     // Show a warning message if the working file is not under the workspace folder.
     // People should know the extension might not work appropriately, they should look for the doc to get started.
@@ -51,7 +51,7 @@ export async function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(deviceContext);
 
     const commandExecution = async (command: string, commandBody: (...args: any[]) => any, args: any, getUserData?: () => any) => {
-        const guid = uuidModule().replace(/-/g, "");
+        const guid = uuidv4().replace(/-/g, "");
         Logger.traceUserData(`start-command-` + command, { correlationId: guid });
         const timer1 = new Logger.Timer();
         let telemetryResult;
