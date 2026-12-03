@@ -379,7 +379,7 @@
     "@vscode/vsce": "^4.1.1",
     "acorn": "^8.19.0",
     "ajv": "^6.12.3",
-    "babel-loader": "^8.2.2",
+    "babel-loader": "^10.1.1",
     "del": "^2.2.2",
     "download": "^8.0.0",
     "eslint": "8.0.1",
