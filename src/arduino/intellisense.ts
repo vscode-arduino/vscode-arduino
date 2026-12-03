@@ -19,6 +19,7 @@ import { VscodeSettings } from "./vscodeSettings";
 export interface ICoCoPaContext {
     callback: (s: string) => void;
     conclude: () => Promise<void>;
+    hasResult: () => boolean;
 }
 
 /**
@@ -95,6 +96,7 @@ export function makeCompilerParserContext(dc: DeviceContext, removeDefines: stri
             conclude: async () => {
                 arduinoChannel.info("IntelliSense auto-configuration disabled.");
             },
+            hasResult: () => false,
         };
     }
 
@@ -181,7 +183,8 @@ export function makeCompilerParserContext(dc: DeviceContext, removeDefines: stri
     return {
         callback: runner.callback(),
         conclude: _conclude,
-    }
+        hasResult: () => Boolean(runner.result),
+    };
 }
 
 /**

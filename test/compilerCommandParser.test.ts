@@ -6,6 +6,7 @@ import * as path from "path";
 
 import {
     ArduinoGccParser,
+    extractCachedSketchBuildDir,
     IArduinoGccResult,
     preprocessGccCompilerCommand,
     readSketchCompileCommand,
@@ -218,6 +219,108 @@ suite("Arduino: GCC compiler command parser", () => {
             assert.equal(readSketchCompileCommand(path.join(buildDir, "missing"), "MySketch.ino"), undefined);
         } finally {
             fs.rmSync(buildDir, { recursive: true, force: true });
+        }
+    });
+
+    test("extracts the build directory when arduino-cli reuses a cached sketch object", () => {
+        const buildDir = path.join(os.tmpdir(), "arduino-cache", "Sketch Build 01");
+        const objectFile = path.join(buildDir, "sketch", "Blink.ino.cpp.o");
+
+        assert.equal(
+            extractCachedSketchBuildDir(`Using previously compiled file: ${objectFile}\n`, "Blink.ino"),
+            buildDir,
+        );
+        assert.equal(
+            extractCachedSketchBuildDir(
+                `Using previously compiled file: ${objectFile}`,
+                path.join("Blink", "Blink.ino"),
+            ),
+            buildDir,
+        );
+        assert.equal(
+            extractCachedSketchBuildDir(`前にコンパイルされたファイルを使用中: ${objectFile}`, "Blink.ino"),
+            buildDir,
+        );
+
+        assert.equal(
+            extractCachedSketchBuildDir(`Using previously compiled file: ${objectFile}`, "Other.ino"),
+            undefined,
+        );
+        assert.equal(
+            extractCachedSketchBuildDir(
+                `Using previously compiled file: ${path.join(buildDir, "libraries", "Foo", "Blink.ino.cpp.o")}`,
+                "Blink.ino",
+            ),
+            undefined,
+        );
+        assert.equal(extractCachedSketchBuildDir("Compiling sketch...", "Blink.ino"), undefined);
+        assert.equal(
+            extractCachedSketchBuildDir(
+                `/path/to/g++ -DMSG="a: b" ${objectFile}`,
+                "Blink.ino",
+            ),
+            undefined,
+        );
+    });
+
+    test("falls back to compile_commands.json for UNO R4 WiFi cached sketch builds", () => {
+        const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "vscode-arduino-cached-"));
+        try {
+            const buildDir = path.join(tempDir, "cache", "4B829146");
+            const platformDir = path.join(tempDir, "hardware", "renesas_uno", "1.6.0");
+            const variantDir = path.join(platformDir, "variants", "UNOWIFIR4");
+            const fspIncDir = path.join(variantDir, "includes", "ra", "fsp", "inc");
+            fs.mkdirSync(path.join(buildDir, "sketch"), { recursive: true });
+            fs.mkdirSync(fspIncDir, { recursive: true });
+
+            const includesFile = path.join(variantDir, "includes.txt");
+            const definesFile = path.join(variantDir, "defines.txt");
+            fs.writeFileSync(includesFile, "-iwithprefixbefore/variants/UNOWIFIR4/includes/ra/fsp/inc\n");
+            fs.writeFileSync(definesFile, "-D_RA_CORE=CM4\n-D_RENESAS_RA_\n");
+
+            const sketchCpp = path.join(buildDir, "sketch", "report.ino.cpp");
+            fs.writeFileSync(path.join(buildDir, "compile_commands.json"), JSON.stringify([
+                {
+                    arguments: [
+                        path.join(tempDir, "tools", "arm-none-eabi-g++"),
+                        "-c",
+                        "-std=gnu++17",
+                        "-DARDUINO_UNOR4_WIFI",
+                        `@${definesFile}`,
+                        `-iprefix${platformDir}`,
+                        `@${includesFile}`,
+                        sketchCpp,
+                        "-o",
+                        `${sketchCpp}.o`,
+                    ],
+                    directory: tempDir,
+                    file: sketchCpp,
+                },
+            ]));
+
+            const parser = new ArduinoGccParser(ccp.getTriggerForArduinoGcc("report.ino"), tempDir);
+            parser.infoParser.enabled = false;
+            const runner = new ccp.Runner([parser]);
+            const callback = runner.callback();
+
+            const cachedLine = `Using previously compiled file: ${sketchCpp}.o\n`;
+            const detectedBuildDir = extractCachedSketchBuildDir(cachedLine, "report.ino");
+            callback(cachedLine);
+            assert.equal(runner.result, undefined);
+            assert.equal(detectedBuildDir, buildDir);
+
+            const command = readSketchCompileCommand(detectedBuildDir, "report.ino");
+            assert.ok(command);
+            callback(command);
+
+            const result = runner.result as IArduinoGccResult;
+            assert.ok(result);
+            assert.deepEqual(result.includes, [fspIncDir]);
+            assert.equal(result.defines.includes("_RA_CORE=CM4"), true);
+            assert.equal(result.defines.includes("_RENESAS_RA_"), true);
+            assert.equal(result.effectiveCppStandard, "gnu++17");
+        } finally {
+            fs.rmSync(tempDir, { recursive: true, force: true });
         }
     });
 });
