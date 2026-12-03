@@ -369,7 +369,7 @@
     "@types/express": "^4.17.13",
     "@types/glob": "^7.1.4",
     "@types/mocha": "^5.2.7",
-    "@types/node": "^16.9.6",
+    "@types/node": "^26.6.11",
     "@types/strftime": "^0.9.2",
     "@types/uuid": "^8.3.1",
     "@types/vscode": "^1.43.0",
