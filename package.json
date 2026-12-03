@@ -408,7 +408,7 @@
   "dependencies": {
     "@microsoft/vscode-serial-monitor-api": "^0.1.7",
     "@vscode/extension-telemetry": "~0.6.2",
-    "body-parser": "^1.20.9",
+    "body-parser": "^2.4.0",
     "cocopa": "github:tylerjwatson/cocopa#semver:^0.0.15",
     "eventemitter2": "^6.4.9",
     "express": "^4.22.3",
