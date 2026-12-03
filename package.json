@@ -364,7 +364,7 @@
     "ms-vscode.vscode-serial-monitor"
   ],
   "devDependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^8.1.4",
     "@babel/preset-env": "^7.15.6",
     "@types/express": "^4.17.13",
     "@types/glob": "^7.1.4",
