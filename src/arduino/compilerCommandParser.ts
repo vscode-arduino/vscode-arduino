@@ -155,6 +155,28 @@ export function readSketchCompileCommand(buildDir: string, sketch: string): stri
 }
 
 /**
+ * Extracts the build directory when arduino-cli reuses a cached sketch object
+ * file instead of printing the compile command, e.g.:
+ * "Using previously compiled file: .../sketch/<sketch>.cpp.o".
+ * Returns undefined for any other output line.
+ */
+export function extractCachedSketchBuildDir(line: string, sketch: string): string | undefined {
+    const trimmed = line.trim();
+    const match = trimmed.match(/^[^/\\]+:\s+(.+)$/);
+    if (!match) {
+        return undefined;
+    }
+    const objectFile = match[1].trim();
+    const sketchObject = `${path.basename(sketch)}.cpp.o`;
+    const sketchDir = path.dirname(objectFile);
+    if (path.basename(objectFile) !== sketchObject ||
+        path.basename(sketchDir) !== "sketch") {
+        return undefined;
+    }
+    return path.dirname(sketchDir);
+}
+
+/**
  * Quotes an argument the way arduino-cli prints compiler command lines and
  * splitGccArguments() reads them: only when it contains whitespace or
  * quotes, with inner double quotes escaped.

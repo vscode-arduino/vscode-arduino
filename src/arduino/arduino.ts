@@ -16,7 +16,10 @@ import { DeviceContext } from "../deviceContext";
 import { AnalysisStatusBar } from "./analysisStatusBar";
 import { IArduinoSettings } from "./arduinoSettings";
 import { BoardManager } from "./boardManager";
-import { readSketchCompileCommand } from "./compilerCommandParser";
+import {
+    extractCachedSketchBuildDir,
+    readSketchCompileCommand,
+} from "./compilerCommandParser";
 import { ExampleManager } from "./exampleManager";
 import { AnalysisManager,
          isCompilerParserEnabled,
@@ -832,20 +835,33 @@ export class ArduinoApp {
         // (file_opts) only while the core compiles, so after such a run the
         // file still holds it and would leak into the sketch's defines.
         const cocopa = makeCompilerParserContext(dc, compilationDatabaseOnly ? ["ARDUINO_CORE_BUILD"] : []);
+        let cachedBuildDir: string | undefined;
 
         const cleanup = async (result: "ok" | "error") => {
             let ret = true;
             if (result === "ok") {
                 ret = await this.runPrePostBuildCommand(dc, env, "post");
             }
-            if (compilationDatabaseOnly && result === "ok" && cocopa.callback) {
-                // Nothing was compiled, so the output has no compile command
-                // to parse: take the sketch's one from the database.
-                const command = readSketchCompileCommand(buildDir, dc.sketch);
-                if (command) {
-                    cocopa.callback(normalizeCompilerLine(command));
-                } else {
-                    arduinoChannel.warning(`No compile command for the sketch in ${path.join(buildDir, "compile_commands.json")}.`);
+            if (result === "ok" && this.useArduinoCli() && compiles && cocopa.callback) {
+                if (compilationDatabaseOnly) {
+                    // Nothing was compiled, so the output has no compile command
+                    // to parse: take the sketch's one from the database.
+                    const command = readSketchCompileCommand(buildDir, dc.sketch);
+                    if (command) {
+                        cocopa.callback(normalizeCompilerLine(command));
+                    } else {
+                        arduinoChannel.warning(`No compile command for the sketch in ${path.join(buildDir, "compile_commands.json")}.`);
+                    }
+                } else if (!cocopa.hasResult()) {
+                    // Arduino CLI reused the cached sketch object file instead
+                    // of printing the compile command; read it from the database.
+                    const fallbackBuildDir = buildDir || cachedBuildDir;
+                    if (fallbackBuildDir) {
+                        const command = readSketchCompileCommand(fallbackBuildDir, dc.sketch);
+                        if (command) {
+                            cocopa.callback(normalizeCompilerLine(command));
+                        }
+                    }
                 }
             }
             await cocopa.conclude();
@@ -880,6 +896,12 @@ export class ArduinoApp {
         }
 
         const stdoutcb = wrapLineCallback((line: string) => {
+            if (this.useArduinoCli() && compiles && !cachedBuildDir) {
+                const detectedBuildDir = extractCachedSketchBuildDir(line, dc.sketch);
+                if (detectedBuildDir) {
+                    cachedBuildDir = detectedBuildDir;
+                }
+            }
             if (cocopa.callback) {
                 cocopa.callback(normalizeCompilerLine(line));
             }
