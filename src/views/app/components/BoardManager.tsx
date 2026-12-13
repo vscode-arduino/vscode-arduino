@@ -2,7 +2,7 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Button, DropdownButton, MenuItem } from "react-bootstrap";
+import { Button, DropdownButton, Dropdown } from "react-bootstrap";
 import { connect } from "react-redux";
 import SearchInput, { createFilter } from "react-search-input";
 import { versionCompare } from "../../../common/sharedUtilities/utils";
@@ -10,7 +10,7 @@ import * as actions from "../actions";
 import * as API from "../actions/api";
 import BoardItemView from "./BoardItemView";
 
-interface IBoardManagerProps extends React.Props<any> {
+interface IBoardManagerProps extends React.ComponentProps<any> {
     platforms: any;
     categories: any;
     requesting: boolean;
@@ -24,7 +24,7 @@ interface IBoardManagerProps extends React.Props<any> {
     uninstallBoard: (boardName, packagePath) => void;
 }
 
-interface IBoardManagerState extends React.Props<any> {
+interface IBoardManagerState extends React.ComponentProps<any> {
     searchTerm: string;
     category: string;
 }
@@ -122,12 +122,12 @@ class BoardManager extends React.Component<IBoardManagerProps, IBoardManagerStat
                         <span className="dropdown-label">Type</span>
                         <DropdownButton id="typeselector" title={this.state.category} onSelect={this.typeUpdate}>
                             {this.props.categories.map((c, index) => {
-                                return (<MenuItem key={index} eventKey={c} active={c === this.state.category}>{c}</MenuItem>);
+                                return (<Dropdown.Item key={index} eventKey={c} active={c === this.state.category}>{c}</Dropdown.Item>);
                             })}
                         </DropdownButton>
                     </div>
                     <SearchInput className="search-input" placeholder="Filter your search..." onChange={this.searchUpdate} />
-                    <Button className="operation-btn" bsStyle="link" onClick={() => this.props.loadBoardPackages(true)}>
+                    <Button className="operation-btn" variant="link" onClick={() => this.props.loadBoardPackages(true)}>
                         Refresh Package Indexes
                     </Button>
                 </div>

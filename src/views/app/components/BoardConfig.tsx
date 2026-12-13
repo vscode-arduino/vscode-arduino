@@ -2,14 +2,14 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Grid, Row } from "react-bootstrap";
+import { Container, Row } from "react-bootstrap";
 import { connect } from "react-redux";
 import * as actions from "../actions";
 import * as API from "../actions/api";
 import BoardConfigItemView from "./BoardConfigItemView";
 import BoardSelector from "./BoardSelector";
 
-interface IBoardConfigProps extends React.Props<any> {
+interface IBoardConfigProps extends React.ComponentProps<any> {
     configitems: any;
     installedBoards: any;
     loadConfigItems: () => void;
@@ -30,7 +30,7 @@ const mapDispatchToProps = (dispatch) => {
     };
 };
 
-class BoardConfig extends React.Component<IBoardConfigProps, React.Props<any>> {
+class BoardConfig extends React.Component<IBoardConfigProps, React.ComponentProps<any>> {
     constructor(props) {
         super(props);
         this.state = {};
@@ -53,7 +53,7 @@ class BoardConfig extends React.Component<IBoardConfigProps, React.Props<any>> {
             <div>
                 {installWarning}
                 <div className="boardConfig">
-                    <Grid fluid>
+                    <Container fluid>
                         <Row key="board-selector">
                             <BoardSelector installedBoards={this.props.installedBoards} loadConfigItems={this.props.loadConfigItems} />
                         </Row>
@@ -64,7 +64,7 @@ class BoardConfig extends React.Component<IBoardConfigProps, React.Props<any>> {
                                 </Row>);
                             })
                         }
-                    </Grid>
+                    </Container>
                 </div>
             </div>);
     }

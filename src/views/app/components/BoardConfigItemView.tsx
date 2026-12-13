@@ -2,14 +2,14 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Col, DropdownButton, MenuItem } from "react-bootstrap";
+import { Col, DropdownButton, Dropdown } from "react-bootstrap";
 import * as API from "../actions/api";
 
-interface IBoardConfigItemProps extends React.Props<any> {
+interface IBoardConfigItemProps extends React.ComponentProps<any> {
     configitem: any;
 }
 
-interface IBoardConfigItemState extends React.Props<any> {
+interface IBoardConfigItemState extends React.ComponentProps<any> {
     selectedOption: string;
 }
 export default class BoardConfigItemView extends React.Component<IBoardConfigItemProps, IBoardConfigItemState> {
@@ -28,13 +28,13 @@ export default class BoardConfigItemView extends React.Component<IBoardConfigIte
                 {this.props.configitem.displayName}:
             </Col>
             <Col>
-                <DropdownButton id={this.props.configitem.id} title={this.getOptionDisplayName()} placeholder="Select option"
+                <DropdownButton id={this.props.configitem.id} title={this.getOptionDisplayName()}
                     onSelect={this.updateConfig}>
                     {
                         options.map((opt, index) => {
-                            return (<MenuItem key={index} eventKey={opt.id} active={opt.id === this.state.selectedOption}>
+                            return (<Dropdown.Item key={index} eventKey={opt.id} active={opt.id === this.state.selectedOption}>
                                 {opt.displayName}
-                            </MenuItem>);
+                            </Dropdown.Item>);
                         })
                     }
                 </DropdownButton>

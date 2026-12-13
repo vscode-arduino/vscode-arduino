@@ -10,12 +10,12 @@ import * as API from "../actions/api";
 // TODO: I'm pretty sure this entire view is unused and can be removed.
 // See exampleProvider.ts which instead uses the built-in VS Code Tree View API.
 
-interface IExampleViewProps extends React.Props<any> {
+interface IExampleViewProps extends React.ComponentProps<any> {
     examples: any[];
     loadExamples: () => void;
 }
 
-interface IExampleViewState extends React.Props<any> {
+interface IExampleViewState extends React.ComponentProps<any> {
     expandedKeys: any[];
 }
 

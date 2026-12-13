@@ -2,11 +2,11 @@
 // Licensed under the MIT license.
 
 import * as React from "react";
-import { Button, DropdownButton, MenuItem } from "react-bootstrap";
+import { Button, DropdownButton, Dropdown } from "react-bootstrap";
 import { versionCompare } from "../../../common/sharedUtilities/utils";
 import * as API from "../actions/api";
 
-interface IBoardProps extends React.Props<any> {
+interface IBoardProps extends React.ComponentProps<any> {
     platform: any;
     installingBoardName: string;
     installErrorMessage: string;
@@ -16,7 +16,7 @@ interface IBoardProps extends React.Props<any> {
     uninstallBoard: (boardName, packagePath) => void;
 }
 
-interface IBoardState extends React.Props<any> {
+interface IBoardState extends React.ComponentProps<any> {
     version: string;
 }
 
@@ -127,12 +127,12 @@ export default class BoardView extends React.Component<IBoardProps, IBoardState>
                 p.versions && p.versions.length > 1 && (
                     <div className="left-side">
                         <DropdownButton id="versionselector" title={this.state.version || "Select version"}
-                        placeholder="Select version" onSelect={this.versionUpdate}>
+                            onSelect={this.versionUpdate}>
                             { p.versions.map((v, index) => {
                                 if (v === p.installedVersion) {
                                     return "";
                                 }
-                                return (<MenuItem key={index} eventKey={v} active={v === this.state.version}>{v}</MenuItem>);
+                                return (<Dropdown.Item key={index} eventKey={v} active={v === this.state.version}>{v}</Dropdown.Item>);
                             })}
                         </DropdownButton>
                         <Button className="operation-btn" disabled={!this.state.version}

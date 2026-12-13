@@ -6,12 +6,12 @@ import { Col } from "react-bootstrap";
 import Select from "react-select";
 import * as API from "../actions/api";
 
-interface IBoardSelectorProps extends React.Props<any> {
+interface IBoardSelectorProps extends React.ComponentProps<any> {
     installedBoards: any;
     loadConfigItems();
 }
 
-interface IBoardSelectorState extends React.Props<any> {
+interface IBoardSelectorState extends React.ComponentProps<any> {
     selectedBoard: any;
 }
 export default class BoardSelector extends React.Component<IBoardSelectorProps, IBoardSelectorState> {
@@ -43,7 +43,6 @@ export default class BoardSelector extends React.Component<IBoardSelectorProps, 
             <Col className="left-side d-inline-block" xs={3} sm={2} md={2}>Selected Board:</Col>
             <Col className="react-selector btn-group">
                 <Select
-                    clearable={false}
                     name="select-board"
                     options={options}
                     value={this.state.selectedBoard ? this.state.selectedBoard.key : null}

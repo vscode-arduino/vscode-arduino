@@ -132,6 +132,7 @@ class BuildPrefSetting extends Setting<string[][]> {
      */
     public set value(value: string[][]) {
         if (!BuildPrefSetting.isValid(value)) {
+            // @ts-ignore
             value = super.default;
         }
         if (JSON.stringify(value) === JSON.stringify(super.value)) {
