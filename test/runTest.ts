@@ -5,7 +5,7 @@ import * as os from "os";
 import * as path from "path";
 import { promisify } from "util";
 
-import { runTests } from "vscode-test";
+import { runTests } from "@vscode/test-electron";
 
 const extractZip = require("extract-zip") as (archivePath: string, options: { dir: string }) => Promise<void>;
 const download = require("download") as (url: string) => Promise<Buffer>;
